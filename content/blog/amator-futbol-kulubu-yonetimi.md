@@ -1,5 +1,5 @@
 ---
-yayin: 2026-12-02
+date: 2026-12-02
 title: Amatör futbol kulübü nasıl yönetilir? Oyuncu, idman, aidat ve malzeme takibi
 seoTitle: Amatör Futbol Kulübü Yönetimi: Oyuncu, Aidat ve İdman Takibi
 description: Amatör kulüp ve futbol okulları için oyuncu kartı, idman yoklaması, aidat, malzeme zimmeti ve veli iletişimini düzenli tutmanın pratik yolu.

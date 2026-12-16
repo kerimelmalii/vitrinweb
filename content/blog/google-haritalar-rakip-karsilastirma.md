@@ -1,5 +1,5 @@
 ---
-yayin: 2026-12-16
+date: 2026-12-16
 title: Google Haritalar'da rakiplerinizle kendinizi nasıl karşılaştırırsınız?
 seoTitle: Google Haritalar Rakip Analizi: Profilinizi Rakiplerle Karşılaştırın
 description: Google Haritalar'da üstte çıkan rakiplerin profillerini 8 ölçütle inceleyin; kendi İşletme Profilinizde önce neyi düzelteceğinizi belirleyin.

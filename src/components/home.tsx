@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductMarquee } from "@/components/catalog";
 import { PhotoImg } from "@/components/photo";
-import { HOME_PHOTOS } from "@/data/photos";
+import { HOME_PHOTOS, PAGE_PHOTOS } from "@/data/photos";
 import { StudioDemo } from "@/components/demos";
 import { Icon } from "@/components/icons";
 import { LeadForm } from "@/components/lead-form";
@@ -140,6 +140,13 @@ function Process() {
           }
         />
         <Steps steps={HOME_PROCESS} cols={4} />
+        <figure className="scene" style={{ marginTop: 28 }}>
+          <PhotoImg photo={PAGE_PHOTOS.heroScene} className="photo photo-scene" sizes="(min-width: 1200px) 1120px, 100vw" />
+          <figcaption>
+            <span>İşe, işletmenizin günlük akışını sizinle birlikte yerinde inceleyerek başlıyoruz.</span>
+            <span className="fine">Temsilî görsel</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

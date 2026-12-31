@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { OzelArt, SectorArt, ServiceArt } from "@/components/art";
+import { SectorArt, ServiceArt } from "@/components/art";
+import { PhotoImg } from "@/components/photo";
+import { PAGE_PHOTOS, SECTOR_PHOTOS } from "@/data/photos";
 import { CatalogGrid, ProductCard } from "@/components/catalog";
 import { CustomWizard } from "@/components/custom-wizard";
 import { DemoGallery } from "@/components/demo-gallery";
@@ -104,8 +106,8 @@ export function CustomPage() {
             </div>
           </div>
           <figure className="phero-shot">
-            <OzelArt uid="ozel-hero" />
-            <figcaption className="fine">Örnek senaryo · Süreç şeması</figcaption>
+            <PhotoImg photo={PAGE_PHOTOS.ozel} className="photo photo-hero" sizes="(min-width: 1024px) 600px, 100vw" priority />
+            <figcaption className="fine">Temsilî görsel</figcaption>
           </figure>
         </div>
       </section>
@@ -226,7 +228,11 @@ export function SectorsPage() {
               <li key={s.slug}>
                 <Link className="scard" href={`/sektorler/${s.slug}`}>
                   <span className="scard-art" aria-hidden="true">
-                    <SectorArt slug={s.slug} />
+                    {SECTOR_PHOTOS[s.slug] ? (
+                      <PhotoImg photo={SECTOR_PHOTOS[s.slug]} className="photo photo-card photo-sector" sizes="(min-width: 1000px) 360px, (min-width: 640px) 46vw, 100vw" decorative />
+                    ) : (
+                      <SectorArt slug={s.slug} />
+                    )}
                   </span>
                   <span className="scard-name">
                     <Icon n={s.icon} size={18} sw={1.8} />
@@ -276,9 +282,16 @@ export function SectorPage({ s }: { s: Sector }) {
               </p>
             )}
           </div>
-          <figure className="phero-shot sector-shot" aria-hidden="true">
-            <SectorArt slug={s.slug} />
-          </figure>
+          {SECTOR_PHOTOS[s.slug] ? (
+            <figure className="phero-shot sector-shot">
+              <PhotoImg photo={SECTOR_PHOTOS[s.slug]} className="photo photo-hero" sizes="(min-width: 1024px) 600px, 100vw" priority />
+              <figcaption className="fine">Temsilî görsel</figcaption>
+            </figure>
+          ) : (
+            <figure className="phero-shot sector-shot" aria-hidden="true">
+              <SectorArt slug={s.slug} />
+            </figure>
+          )}
         </div>
       </section>
       <section className="sec" aria-labelledby="ilk">

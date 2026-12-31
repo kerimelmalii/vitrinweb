@@ -1678,3 +1678,9 @@ textarea.input{min-height:120px;resize:vertical}
 .photo-hero{aspect-ratio:3/2;border-radius:24px;box-shadow:var(--shadow)}
 .photo-og{aspect-ratio:7/5;border-radius:22px;box-shadow:0 30px 60px -30px rgba(17,17,20,.35)}
 .hero-photo{margin:0;max-width:620px;margin-inline:auto;width:100%}
+.photo-sector{aspect-ratio:16/10}
+.scene{margin:0}
+.photo-scene{aspect-ratio:21/9;border-radius:28px}
+@media(max-width:700px){.photo-scene{aspect-ratio:4/3;border-radius:20px}}
+.scene figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;margin-top:14px;color:var(--ink-2);font-size:.98rem}
+.scene figcaption .fine{color:var(--mute)}

@@ -5,7 +5,9 @@ import { Field, Inp } from "@/components/checkout/fields";
 import { FileField } from "@/components/file-field";
 import { Icon } from "@/components/icons";
 import Link from "next/link";
-import { StartupArt, VEST } from "@/components/art";
+import { VEST } from "@/components/art";
+import { PhotoImg } from "@/components/photo";
+import { PAGE_PHOTOS } from "@/data/photos";
 import { Crumbs, FaqList, SecHead, Steps } from "@/components/ui";
 import { sendStartupApplication } from "@/lib/form-webhook";
 import { FILE_RULES, LIMITS, RX, clean, phoneOk } from "@/lib/security";
@@ -364,10 +366,8 @@ export function GirisimProgramiPage() {
             </div>
           </div>
           <figure className="phero-shot">
-            <div className="phero-art">
-              <StartupArt />
-            </div>
-            <figcaption className="fine">Örnek girişim sitesi ve kademeli hak ediş takvimi</figcaption>
+            <PhotoImg photo={PAGE_PHOTOS.girisim} className="photo photo-hero" sizes="(min-width: 1024px) 600px, 100vw" priority />
+            <figcaption className="fine">Temsilî görsel</figcaption>
           </figure>
         </div>
       </section>

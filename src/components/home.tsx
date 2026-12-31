@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HeroAdsCard, HeroStockCard, HeroStudioCard, WebArt } from "@/components/art";
 import { ProductMarquee } from "@/components/catalog";
+import { PhotoImg } from "@/components/photo";
+import { HOME_PHOTOS, PAGE_PHOTOS } from "@/data/photos";
 import { StudioDemo } from "@/components/demos";
 import { Icon } from "@/components/icons";
 import { LeadForm } from "@/components/lead-form";
@@ -33,28 +34,8 @@ function Hero() {
             İhtiyacınızı kısaca paylaşın veya <Link href="/kesif-gorusmesi">15 dakikalık bir keşif görüşmesi</Link> planlayın.
           </p>
         </div>
-        <figure className="hero-comp">
-          <div
-            className="hc-stage"
-            role="img"
-            aria-label="Stüdyo kalitesinde düzenlenmiş ürün fotoğrafı, sade reklam performans özeti ve mobil stok hareketleri ekranı."
-          >
-            <div className="hc-a" aria-hidden="true">
-              <HeroStudioCard />
-            </div>
-            <div className="hc-b" aria-hidden="true">
-              <HeroAdsCard />
-            </div>
-            <div className="hc-c" aria-hidden="true">
-              <HeroStockCard />
-            </div>
-          </div>
-          <figcaption className="hc-cap">
-            <span>Ürün Görsel Stüdyosu</span>
-            <span>Reklam Performansı</span>
-            <span>Stok Hareketleri</span>
-            <span className="tag">Örnek ekranlar</span>
-          </figcaption>
+        <figure className="hero-photo">
+          <PhotoImg photo={HOME_PHOTOS.hero} className="photo photo-hero" sizes="(min-width: 1024px) 600px, 100vw" priority />
         </figure>
       </div>
     </section>
@@ -159,6 +140,13 @@ function Process() {
           }
         />
         <Steps steps={HOME_PROCESS} cols={4} />
+        <figure className="scene" style={{ marginTop: 28 }}>
+          <PhotoImg photo={PAGE_PHOTOS.heroScene} className="photo photo-scene" sizes="(min-width: 1200px) 1120px, 100vw" />
+          <figcaption>
+            <span>İşe, işletmenizin günlük akışını sizinle birlikte yerinde inceleyerek başlıyoruz.</span>
+            <span className="fine">Temsilî görsel</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
@@ -280,8 +268,8 @@ function WebsiteBand() {
               Web Sitesi Paketini İnceleyin
             </Link>
           </div>
-          <div className="webband-art" aria-hidden="true">
-            <WebArt />
+          <div className="webband-art">
+            <PhotoImg photo={HOME_PHOTOS.web} className="photo photo-hero" sizes="(min-width: 900px) 560px, 100vw" />
           </div>
         </div>
         <div className="home-gp" style={{ marginTop: 14 }}>

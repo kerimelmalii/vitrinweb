@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ProductArt } from "@/components/art";
+import { PhotoImg } from "@/components/photo";
+import { PRODUCT_PHOTOS } from "@/data/photos";
 import { ProductCard } from "@/components/catalog";
 import { DemoFrame } from "@/components/demos";
 import { Icon } from "@/components/icons";
@@ -14,6 +16,14 @@ import {
 } from "@/data/products";
 
 export function ProductHeroFigure({ p }: { p: Product }) {
+  const photo = PRODUCT_PHOTOS[p.slug];
+  if (photo)
+    return (
+      <figure className="phero-shot">
+        <PhotoImg photo={photo} className="photo photo-hero" sizes="(min-width: 1024px) 600px, 100vw" priority />
+        <figcaption className="fine">{p.slug === "ai-influencer" ? "Yapay zekâ ile oluşturulmuş örnek karakter · Temsilî görsel" : "Temsilî görsel"}</figcaption>
+      </figure>
+    );
   return (
     <figure className="phero-shot">
       <div role="img" aria-label={p.alt} className="phero-art">

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { ProductArt } from "@/components/art";
+import { PhotoImg } from "@/components/photo";
+import { PRODUCT_PHOTOS } from "@/data/photos";
 import { DemoFrame } from "@/components/demos";
 import { Icon } from "@/components/icons";
 import { Modal } from "@/components/modal";
@@ -17,7 +19,11 @@ export function DemoGallery() {
         {DEMO_CARDS.map((d, i) => (
           <li key={d.kind} className="dcard">
             <span className="dcard-shot" aria-hidden="true">
-              <ProductArt kind={d.kind as ArtKind} uid={`demo-${d.kind}`} />
+              {PRODUCT_PHOTOS[d.slug] ? (
+                <PhotoImg photo={PRODUCT_PHOTOS[d.slug]} className="photo photo-card" sizes="(min-width: 900px) 420px, 100vw" decorative />
+              ) : (
+                <ProductArt kind={d.kind as ArtKind} uid={`demo-${d.kind}`} />
+              )}
             </span>
             <span className="tag tag-sample">Örnek veri</span>
             <h2 className="h-3">{d.title}</h2>

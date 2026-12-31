@@ -1671,3 +1671,10 @@ textarea.input{min-height:120px;resize:vertical}
 .tk-terms div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .tk-terms dt{font-weight:800}
 .tk-terms dd{margin:6px 0 0;color:var(--ink-2)}
+
+/* fotoğraflar (public/gorseller, yapay zekâ ile üretilmiş temsilî görseller) */
+.photo{display:block;width:100%;height:auto;object-fit:cover;background:var(--surface-2)}
+.photo-card{aspect-ratio:7/5;border-radius:18px;box-shadow:0 1px 2px rgba(17,17,20,.04),0 12px 28px -18px rgba(17,17,20,.25)}
+.photo-hero{aspect-ratio:3/2;border-radius:24px;box-shadow:var(--shadow)}
+.photo-og{aspect-ratio:7/5;border-radius:22px;box-shadow:0 30px 60px -30px rgba(17,17,20,.35)}
+.hero-photo{margin:0;max-width:620px;margin-inline:auto;width:100%}

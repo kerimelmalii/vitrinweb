@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { ProductArt } from "@/components/art";
+import { PhotoImg } from "@/components/photo";
+import { PRODUCT_PHOTOS } from "@/data/photos";
 import { getProduct } from "@/data/products";
 
 /* Ürün paylaşım görsellerinin (public/og/<slug>.png) kaynağı. Yalnızca OG_KART=1 ile çalışan yerel
@@ -26,7 +28,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <span className="ogc-url">vitrinweb.com.tr/urunler</span>
       </div>
       <div className="ogc-r">
-        <ProductArt kind={p.art} uid={`og-${p.slug}`} />
+        {PRODUCT_PHOTOS[p.slug] ? (
+          <PhotoImg photo={PRODUCT_PHOTOS[p.slug]} className="photo photo-og" sizes="620px" priority decorative />
+        ) : (
+          <ProductArt kind={p.art} uid={`og-${p.slug}`} />
+        )}
       </div>
     </div>
   );

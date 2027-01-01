@@ -2,7 +2,7 @@
 
 Kaynak: [Google Search Central — Latest documentation updates](https://developers.google.com/search/updates). Aylık denetimde bu sayfa açılır, **son kontrol edilen kayıttan** sonraki girdiler okunur, bizi etkileyenler aşağıya eklenir ve `google-kurallari.md` gerekiyorsa güncellenir.
 
-**Son kontrol:** 1 Aralık 2026 · **Okunan en yeni kayıt:** 27 Kasım 2026 (404 hataları rehberi genişletildi; site haritası belgesine 2005 blog bilgileri taşındı)
+**Son kontrol:** 1 Ocak 2027 · **Okunan en yeni kayıt:** 11 Aralık 2026 (UGC Fresh Data Program uygunluk ölçütleri; WebFetch kopyası 1 Ocak 02:10 UTC tarihli, 11 Aralık'tan sonra kayıt görünmedi)
 
 Etki: **Yüksek** (kural ya da kontrol değişir), **Orta** (müşteri sitelerinde dikkat), **Düşük** (bilgi), **Yok** (bizi ilgilendirmeyen alan: haber, alışveriş, video vb. — yalnızca sayılır, listelenmez).
 
@@ -10,6 +10,11 @@ Etki: **Yüksek** (kural ya da kontrol değişir), **Orta** (müşteri sitelerin
 
 | Tarih | Değişiklik | Etki | Ne yaptık |
 |---|---|---|---|
+| 2026-12-07 | 2006 blog yazılarındaki geçerli bilgiler belgelere taşındı: robots.txt ile engelli adrese yönlendirme, site haritası `<lastmod>` saat dilimi, çok dilli sitelerde aksanlı karakter eşleşmesi | Orta | Sitemap `lastmod` yalnızca tarih (YYYY-AA-GG) yazıyor, saat dilimi sorunu yok; hiçbir yönlendirme robots.txt ile engelli adrese gitmiyor (`/siparis`, `/ucretlendirme` → `/bilgi-al`, engelsiz). K19 değişmedi. |
+| 2026-12-02 | Yapay zekâ özellikleri sayfası kaldırıldı, "Yapay zekâ için optimizasyon" rehberine birleştirildi (yeni bölümler: denetimler ve atıf) | Yüksek | `google-kurallari.md` 4. bölümdeki 24 Kasım satırı güncellendi. Rehberin yeni metni bu otomatik çalışmada okunmadı (adres görev metninde yok); sonraki elle oturumda okunup `robots.ts` yapay zekâ botu izinleri ve `/llms.txt` notu gözden geçirilmeli. |
+| 2026-12-01 | Search Console'daki yeni üretken yapay zekâ raporları için ipuçları eklendi | Orta | `google-kurallari.md` 7. bölüme eklendi. Aylık raporda kullanıcıdan bu rapora da bakması isteniyor (C03). |
+| 2026-12-01 | "Tercih edilen kaynaklar" adı "favoriler" oldu; 4 Aralık'ta düğme etiketi seçenekleri ve yeni öznitelik eklendi | Düşük | Haber/yayın siteleri için; uygulamıyoruz. |
+| 2026-12-01 | Birleşik Krallık'ta yapay zekâ özelliklerinden gelen tıklamalar için `googsrc=ai-uk` parametresi | Düşük | Türkiye dışı; Analytics yorumunda bilgi. |
 | 2026-11-27 | 404 hatalarını ele alma rehberi genişletildi (tarama hatası sorun giderme) | Orta | C07 bu rehbere dayanıyor; `not-found.tsx` gerçek 404 veriyor. Yeni metin bir sonraki elle oturumda okunup `google-kurallari.md` 1. bölümle karşılaştırılmalı. |
 | 2026-11-27 | Site haritası genel bakış sayfasına 2005 blog yazılarındaki geçerli bilgiler taşındı | Düşük | K19 değişmedi. |
 | 2026-11-24 | Yeni "Sıralama" bölümü (3 sayfa) ve üretken yapay zekâ kontrolleri / atıf ve doğruluk sayfaları eklendi | Yüksek | `google-kurallari.md` 4. bölüme kayıt eklendi. Sayfalar bu otomatik çalışmada ayrıntılı okunmadı (yalnızca güncellemeler sayfası açılabildi); sonraki elle oturumda okunup AEO/GEO ve robots.txt yapay zekâ botu kararları buna göre gözden geçirilmeli. |
@@ -39,7 +44,7 @@ Etki: **Yüksek** (kural ya da kontrol değişir), **Orta** (müşteri sitelerin
 | 2026-04-14 / 04-23 | Spam raporlarının el ile işlemde kullanılabileceği açıklandı | Düşük | — |
 | 2026-04-13 | Yeni spam politikası: geri tuşunu ele geçirme | Orta | Müşteri sitelerinde geri tuşunu engelleyen betik bulgu sayılır. |
 
-Etkisi "Yok" sayılan (Ekim–Kasım 2026): Indexing API kota sayfası (2026-10-16), aggregator/supplier birimleri "things to do" (2026-11-09), kitap işlemleri Data Feed doğrulama aracı kaldırıldı (2026-11-18).
+Etkisi "Yok" sayılan (Ekim–Aralık 2026): Indexing API kota sayfası (2026-10-16), aggregator/supplier birimleri "things to do" (2026-11-09), kitap işlemleri Data Feed doğrulama aracı kaldırıldı (2026-11-18), aggregator/supplier birimleri Güney Afrika'ya (2026-12-02) ve AI Mode / AI Overviews'a (2026-12-04), ekosistem karuseli AI Mode'da (2026-12-03), açık içerikli video dosyalarına Googlebot erişimi (2026-12-09), UGC Fresh Data Program ölçütleri forum/soru-cevap (2026-12-11).
 
 ## Önceki dönemden bilinenler
 

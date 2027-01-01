@@ -24,10 +24,10 @@ export function PostCard({ p, eager = false, level = "h2" }: { p: PostLite; eage
   const H = level;
   return (
     <Link className="bcard" href={`/blog/${p.slug}`}>
-      <span className="bcover">
+      <div className="bcover">
         <Image src={cover(p.slug)} alt={p.coverAlt} width={1600} height={900} sizes="(min-width: 1024px) 380px, (min-width: 700px) 50vw, 100vw" priority={eager} />
-      </span>
-      <span className="bbody">
+      </div>
+      <div className="bbody">
         <span className="bmeta">
           <span>{p.category}</span>
           <span aria-hidden="true">·</span>
@@ -38,7 +38,7 @@ export function PostCard({ p, eager = false, level = "h2" }: { p: PostLite; eage
         <H>{p.title}</H>
         <p>{p.description}</p>
         <span className="bmore">Rehberi Okuyun</span>
-      </span>
+      </div>
     </Link>
   );
 }

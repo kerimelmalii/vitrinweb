@@ -366,7 +366,7 @@ export function GirisimProgramiPage() {
             </div>
           </div>
           <figure className="phero-shot">
-            <PhotoImg photo={PAGE_PHOTOS.girisim} className="photo photo-hero" sizes="(min-width: 1024px) 600px, 100vw" priority />
+            <PhotoImg photo={PAGE_PHOTOS.girisim} className="photo photo-hero" sizes="(min-width: 1024px) 600px, calc(100vw - 44px)" priority />
             <figcaption className="fine">Temsilî görsel</figcaption>
           </figure>
         </div>

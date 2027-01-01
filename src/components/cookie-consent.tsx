@@ -185,7 +185,7 @@ export function CookieTable() {
   const rows = [...ROWS_REQUIRED, ...(GA_MEASUREMENT_ID ? ROWS_ANALYTICS : [])];
   return (
     <div className="ck-table">
-      <div className="ck-table-w">
+      <div className="ck-table-w" role="region" aria-label="Çerez listesi" tabIndex={0}>
         <table>
           <thead>
             <tr>

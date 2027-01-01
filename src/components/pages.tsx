@@ -106,7 +106,7 @@ export function CustomPage() {
             </div>
           </div>
           <figure className="phero-shot">
-            <PhotoImg photo={PAGE_PHOTOS.ozel} className="photo photo-hero" sizes="(min-width: 1024px) 600px, 100vw" priority />
+            <PhotoImg photo={PAGE_PHOTOS.ozel} className="photo photo-hero" sizes="(min-width: 1024px) 600px, calc(100vw - 44px)" priority />
             <figcaption className="fine">Temsilî görsel</figcaption>
           </figure>
         </div>
@@ -229,7 +229,7 @@ export function SectorsPage() {
                 <Link className="scard" href={`/sektorler/${s.slug}`}>
                   <span className="scard-art" aria-hidden="true">
                     {SECTOR_PHOTOS[s.slug] ? (
-                      <PhotoImg photo={SECTOR_PHOTOS[s.slug]} className="photo photo-card photo-sector" sizes="(min-width: 1000px) 360px, (min-width: 640px) 46vw, 100vw" decorative />
+                      <PhotoImg photo={SECTOR_PHOTOS[s.slug]} className="photo photo-card photo-sector" sizes="(min-width: 1000px) 360px, (min-width: 640px) 46vw, calc(100vw - 44px)" decorative />
                     ) : (
                       <SectorArt slug={s.slug} />
                     )}
@@ -284,7 +284,7 @@ export function SectorPage({ s }: { s: Sector }) {
           </div>
           {SECTOR_PHOTOS[s.slug] ? (
             <figure className="phero-shot sector-shot">
-              <PhotoImg photo={SECTOR_PHOTOS[s.slug]} className="photo photo-hero" sizes="(min-width: 1024px) 600px, 100vw" priority />
+              <PhotoImg photo={SECTOR_PHOTOS[s.slug]} className="photo photo-hero" sizes="(min-width: 1024px) 600px, calc(100vw - 44px)" priority />
               <figcaption className="fine">Temsilî görsel</figcaption>
             </figure>
           ) : (

@@ -14,57 +14,6 @@ export const NAV_LINKS: { label: string; href: string; menu?: "urunler" }[] = [
 export const BRAND_TEXT =
   "Vitrinweb; işletmeler için yüksek standartlı web siteleri, operasyonları hızlandıran hazır dijital ürünler ve iş süreçlerine özel yazılımlar geliştirir.";
 
-/** Ana sayfadaki "Hizmetlerimiz" bölümü: tüm ürün ve tamamlayıcı hizmetler, dört başlık altında. */
-export const HOME_SERVICE_GROUPS: { title: string; icon: string; text: string; items: { kind: "urun" | "hizmet"; slug: string; label?: string }[] }[] = [
-  {
-    title: "Web ve Görünürlük",
-    icon: "globe",
-    text: "İşletmenizi internette doğru, güncel ve güven veren biçimde gösterin.",
-    items: [
-      { kind: "urun", slug: "web-sitesi-paketi" },
-      { kind: "urun", slug: "google-haritalar-karnesi" },
-      { kind: "hizmet", slug: "google-isletme-profili", label: "Google İşletme Profili" },
-      { kind: "hizmet", slug: "seo-makale", label: "SEO Makale" },
-    ],
-  },
-  {
-    title: "Görsel ve Reklam",
-    icon: "image",
-    text: "Satış getiren görseller üretin, reklamlarınızın karşılığını net okuyun.",
-    items: [
-      { kind: "urun", slug: "urun-gorsel-studyosu" },
-      { kind: "urun", slug: "ai-influencer" },
-      { kind: "urun", slug: "meta-reklam-paneli" },
-      { kind: "hizmet", slug: "reklam-metni-ve-kisa-video", label: "Reklam Metni ve Video" },
-      { kind: "hizmet", slug: "performans-raporu", label: "Performans Raporu" },
-    ],
-  },
-  {
-    title: "Müşteri ve Satış",
-    icon: "chat",
-    text: "Yeni müşteriye ulaşın, gelen her talebi hızlı ve düzenli yanıtlayın.",
-    items: [
-      { kind: "urun", slug: "musteri-asistani" },
-      { kind: "urun", slug: "musteri-bulma" },
-      { kind: "hizmet", slug: "whatsapp-karsilama", label: "WhatsApp Karşılama" },
-      { kind: "hizmet", slug: "musteri-takip-paneli", label: "Müşteri Takip Paneli" },
-      { kind: "hizmet", slug: "online-randevu", label: "Online Randevu" },
-    ],
-  },
-  {
-    title: "Operasyon ve Yapay Zekâ",
-    icon: "scan",
-    text: "Stok, belge ve toplantı gibi tekrar eden işleri otomatiğe bağlayın.",
-    items: [
-      { kind: "urun", slug: "depo-takibi" },
-      { kind: "hizmet", slug: "pazaryeri-senkronu", label: "Pazaryeri Senkronu" },
-      { kind: "urun", slug: "belge-okuma" },
-      { kind: "urun", slug: "gorusme-ozeti" },
-      { kind: "urun", slug: "kulup-takip" },
-    ],
-  },
-];
-
 export const HOME_PRIORITIES: { quote: string; slug: string; onlyWhenLive?: boolean }[] = [
   { quote: "Ürünlerimiz kaliteli ama fotoğraflarımız bu değeri yansıtmıyor.", slug: "urun-gorsel-studyosu" },
   { quote: "Reklam bütçemizin gerçek karşılığını sade bir ekranda görmek istiyoruz.", slug: "meta-reklam-paneli" },

@@ -2,7 +2,7 @@ import { photoSrc, type Photo } from "@/data/photos";
 
 export function PhotoImg({
   photo,
-  sizes = "(min-width: 1024px) 560px, 100vw",
+  sizes = "(min-width: 1024px) 560px, calc(100vw - 44px)",
   priority = false,
   className = "photo",
   decorative = false,

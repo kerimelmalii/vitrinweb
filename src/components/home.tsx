@@ -35,7 +35,7 @@ function Hero() {
           </p>
         </div>
         <figure className="hero-photo">
-          <PhotoImg photo={HOME_PHOTOS.hero} className="photo photo-hero" sizes="(min-width: 1024px) 600px, 100vw" priority />
+          <PhotoImg photo={HOME_PHOTOS.hero} className="photo photo-hero" sizes="(min-width: 1024px) 600px, calc(100vw - 44px)" priority />
         </figure>
       </div>
     </section>
@@ -141,7 +141,7 @@ function Process() {
         />
         <Steps steps={HOME_PROCESS} cols={4} />
         <figure className="scene" style={{ marginTop: 28 }}>
-          <PhotoImg photo={PAGE_PHOTOS.heroScene} className="photo photo-scene" sizes="(min-width: 1200px) 1120px, 100vw" />
+          <PhotoImg photo={PAGE_PHOTOS.heroScene} className="photo photo-scene" sizes="(min-width: 1200px) 1120px, calc(100vw - 44px)" />
           <figcaption>
             <span>İşe, işletmenizin günlük akışını sizinle birlikte yerinde inceleyerek başlıyoruz.</span>
             <span className="fine">Temsilî görsel</span>
@@ -269,7 +269,7 @@ function WebsiteBand() {
             </Link>
           </div>
           <div className="webband-art">
-            <PhotoImg photo={HOME_PHOTOS.web} className="photo photo-hero" sizes="(min-width: 900px) 560px, 100vw" />
+            <PhotoImg photo={HOME_PHOTOS.web} className="photo photo-hero" sizes="(min-width: 900px) 560px, calc(100vw - 44px)" />
           </div>
         </div>
         <div className="home-gp" style={{ marginTop: 14 }}>

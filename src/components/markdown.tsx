@@ -68,15 +68,19 @@ export function Md({ blocks, cta }: { blocks: Block[]; cta?: ReactNode }): React
       }
       case "table":
         return (
-          <div key={i} className="md-table" role="region" aria-label="Tablo" tabIndex={0}>
+          <div key={i} className="md-table" role="region" aria-label={`Tablo ${blocks.slice(0, i + 1).filter((x) => x.t === "table").length}`} tabIndex={0}>
             <table>
               <thead>
                 <tr>
-                  {b.head.map((c, j) => (
-                    <th key={j} scope="col">
-                      <InlineMd c={c} />
-                    </th>
-                  ))}
+                  {b.head.map((c, j) =>
+                    c.length ? (
+                      <th key={j} scope="col">
+                        <InlineMd c={c} />
+                      </th>
+                    ) : (
+                      <td key={j} />
+                    ),
+                  )}
                 </tr>
               </thead>
               <tbody>

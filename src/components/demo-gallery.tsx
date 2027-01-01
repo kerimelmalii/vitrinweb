@@ -20,7 +20,7 @@ export function DemoGallery() {
           <li key={d.kind} className="dcard">
             <span className="dcard-shot" aria-hidden="true">
               {PRODUCT_PHOTOS[d.slug] ? (
-                <PhotoImg photo={PRODUCT_PHOTOS[d.slug]} className="photo photo-card" sizes="(min-width: 900px) 420px, 100vw" decorative />
+                <PhotoImg photo={PRODUCT_PHOTOS[d.slug]} className="photo photo-card" sizes="(min-width: 900px) 420px, calc(100vw - 44px)" decorative />
               ) : (
                 <ProductArt kind={d.kind as ArtKind} uid={`demo-${d.kind}`} />
               )}

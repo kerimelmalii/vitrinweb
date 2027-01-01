@@ -1695,3 +1695,6 @@ textarea.input{min-height:120px;resize:vertical}
 .pc-tag{position:absolute;top:14px;padding:5px 12px;border-radius:999px;font:700 .72rem/1.2 var(--sans);pointer-events:none}
 .pc-tag-l{left:14px;background:rgba(17,17,20,.88);color:#fff}
 .pc-tag-r{right:14px;background:rgba(255,255,255,.92);color:var(--ink)}
+
+/* WCAG 2.2 hedef boyutu (2.5.8): metin dışı tek başına duran bağlantı ve düğmeler en az 24px */
+.crumbs a,.crumbs .linkb,.ftr a,.ftr-btn,.linkb{min-height:24px;display:inline-flex;align-items:center}

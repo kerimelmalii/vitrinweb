@@ -146,10 +146,10 @@ function PhotoCompare({ pos, scene }: { pos: number; scene: Scene }) {
   return (
     <div className="pc" role="img" aria-label={`${edited.alt} Sol tarafta işlenmiş, sağ tarafta orijinal fotoğraf.`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- önceden boyutlandırılmış WebP */}
-      <img className="pc-img" {...src(raw.id)} sizes="(min-width: 900px) 760px, 100vw" width={1248} height={832} alt="" loading="lazy" decoding="async" />
+      <img className="pc-img" {...src(raw.id)} sizes="(min-width: 900px) 760px, calc(100vw - 44px)" width={1248} height={832} alt="" loading="lazy" decoding="async" />
       <div className="pc-edit" style={{ clipPath: `inset(0 calc(100% - ${pct}) 0 0)` }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- önceden boyutlandırılmış WebP */}
-        <img className="pc-img" {...src(edited.id)} sizes="(min-width: 900px) 760px, 100vw" width={1248} height={832} alt="" loading="lazy" decoding="async" />
+        <img className="pc-img" {...src(edited.id)} sizes="(min-width: 900px) 760px, calc(100vw - 44px)" width={1248} height={832} alt="" loading="lazy" decoding="async" />
       </div>
       <span className="pc-line" style={{ left: pct }} aria-hidden="true">
         <span className="pc-knob" />
@@ -1152,7 +1152,7 @@ export function WebDemo() {
     <ul className="dm-web-grid">
       {SAMPLE_SITES.map((s) => (
         <li key={s.id}>
-          <div className="dm-web-thumb">
+          <div className="dm-web-thumb" aria-hidden="true" inert>
             <BrowserFrame url={s.url}>
               <MockSite d={s} />
             </BrowserFrame>

@@ -20,7 +20,7 @@ export function ProductHeroFigure({ p }: { p: Product }) {
   if (photo)
     return (
       <figure className="phero-shot">
-        <PhotoImg photo={photo} className="photo photo-hero" sizes="(min-width: 1024px) 600px, 100vw" priority />
+        <PhotoImg photo={photo} className="photo photo-hero" sizes="(min-width: 1024px) 600px, calc(100vw - 44px)" priority />
         <figcaption className="fine">{p.slug === "ai-influencer" ? "Yapay zekâ ile oluşturulmuş örnek karakter · Temsilî görsel" : "Temsilî görsel"}</figcaption>
       </figure>
     );
@@ -84,7 +84,7 @@ export function ProductPage({ p }: { p: Product }) {
         <section className="sec" style={{ paddingTop: 0 }}>
           <div className="container-x">
             <figure className="scene">
-              <PhotoImg photo={PRODUCT_SCENES[p.slug]} className="photo photo-scene" sizes="(min-width: 1200px) 1120px, 100vw" />
+              <PhotoImg photo={PRODUCT_SCENES[p.slug]} className="photo photo-scene" sizes="(min-width: 1200px) 1120px, calc(100vw - 44px)" />
               <figcaption>
                 <span>{PRODUCT_SCENES[p.slug].caption}</span>
                 <span className="fine">Temsilî görsel</span>

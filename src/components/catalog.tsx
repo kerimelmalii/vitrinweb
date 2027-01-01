@@ -13,7 +13,7 @@ export function ProductCard({ p, text, link }: { p: Product; text?: string; link
     <Link className="pcard" href={`/urunler/${p.slug}`}>
       <span className="pcard-shot" aria-hidden="true">
         {PRODUCT_PHOTOS[p.slug] ? (
-          <PhotoImg photo={PRODUCT_PHOTOS[p.slug]} className="photo photo-card" sizes="(min-width: 1100px) 380px, (min-width: 700px) 46vw, 100vw" decorative />
+          <PhotoImg photo={PRODUCT_PHOTOS[p.slug]} className="photo photo-card" sizes="(min-width: 1100px) 380px, (min-width: 700px) 46vw, calc(100vw - 44px)" decorative />
         ) : (
           <ProductArt kind={p.art} uid={`card-${p.slug}`} />
         )}
@@ -122,7 +122,7 @@ export function ProductMarquee({ items }: { items: { p: Product; text?: string }
   );
   return (
     <div className={"marq" + (ready ? " ready" : "") + (paused ? " paused" : "")}>
-      <div className="marq-view" role="region" aria-label="Ürünler" tabIndex={-1}>
+      <div className="marq-view" role="region" aria-label="Ürün kartları" tabIndex={-1}>
         <div className="marq-track">
           {cards(false)}
           {ready && cards(true)}

@@ -150,3 +150,6 @@ export const HOME_PHOTOS = { hero: PAGE_PHOTOS.hero, web: PAGE_PHOTOS.web };
 export function photoSrc(id: string, w: 720 | 1248 = 1248) {
   return `/gorseller/${id}-${w}.webp`;
 }
+
+/** Ürün Görsel Stüdyosu kaydırıcısı: aynı ürün, aynı kadraj; orijinal ve üç işlenmiş sahne (public/gorseller/studyo-*). */
+export const STUDIO_PHOTOS: Record<"orijinal" | "beyaz" | "studyo" | "sahne", Photo> | null = null;

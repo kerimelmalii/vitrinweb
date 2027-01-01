@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { GorselArt, Persona, type Scene } from "@/components/art";
+import { STUDIO_PHOTOS, photoSrc } from "@/data/photos";
 import { Icon } from "@/components/icons";
 import { MockPhone, MockSite, BrowserFrame } from "@/components/mock-site";
 import { SAMPLE_SITES, type ArtKind } from "@/data/products";
@@ -136,6 +137,30 @@ function Select({ id, label, value, onChange, children }: { id: string; label: s
 const fmt = (n: number) => n.toLocaleString("tr-TR");
 
 /* ---------------- 1. Ürün Görsel Stüdyosu ---------------- */
+function PhotoCompare({ pos, scene }: { pos: number; scene: Scene }) {
+  if (!STUDIO_PHOTOS) return null;
+  const raw = STUDIO_PHOTOS.orijinal;
+  const edited = STUDIO_PHOTOS[scene];
+  const pct = `${(pos * 100).toFixed(1)}%`;
+  const src = (id: string) => ({ src: photoSrc(id), srcSet: `${photoSrc(id, 720)} 720w, ${photoSrc(id)} 1248w` });
+  return (
+    <div className="pc" role="img" aria-label={`${edited.alt} Sol tarafta işlenmiş, sağ tarafta orijinal fotoğraf.`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- önceden boyutlandırılmış WebP */}
+      <img className="pc-img" {...src(raw.id)} sizes="(min-width: 900px) 760px, 100vw" width={1248} height={832} alt="" loading="lazy" decoding="async" />
+      <div className="pc-edit" style={{ clipPath: `inset(0 calc(100% - ${pct}) 0 0)` }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- önceden boyutlandırılmış WebP */}
+        <img className="pc-img" {...src(edited.id)} sizes="(min-width: 900px) 760px, 100vw" width={1248} height={832} alt="" loading="lazy" decoding="async" />
+      </div>
+      <span className="pc-line" style={{ left: pct }} aria-hidden="true">
+        <span className="pc-knob" />
+      </span>
+      <span className="pc-tag pc-tag-l">İşlenmiş</span>
+      <span className="pc-tag pc-tag-r">Orijinal</span>
+    </div>
+  );
+}
+
+
 export function StudioDemo({ compact = false }: { compact?: boolean }) {
   const uid = useId().replace(/[^a-z0-9]/gi, "");
   const [scene, setScene] = useState<Scene>("studyo");
@@ -157,7 +182,7 @@ export function StudioDemo({ compact = false }: { compact?: boolean }) {
         </div>
       )}
       <div className="ps-compare">
-        <GorselArt uid={uid} pos={pos} scene={scene} />
+        {STUDIO_PHOTOS ? <PhotoCompare pos={pos} scene={scene} /> : <GorselArt uid={uid} pos={pos} scene={scene} />}
         <input
           className="ps-range"
           type="range"

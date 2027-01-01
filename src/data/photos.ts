@@ -123,8 +123,8 @@ export const SECTOR_PHOTOS: Record<string, Photo> = {
 
 export const PAGE_PHOTOS = {
   hero: {
-    id: "anasayfa-kapak",
-    alt: "Örnek bir kafe için birlikte çalışan dijital ürünler: web sitesi, Google Haritalar karnesi, Meta reklam paneli, müşteri asistanı sohbeti ve depo stok uyarısı.",
+    id: "anasayfa-kurumsal",
+    alt: "Örnek bir lojistik şirketi için birlikte çalışan dijital ürünler: kurumsal web sitesi, irsaliye okuma, depo doluluk takibi, sevkiyat sorusunu yanıtlayan müşteri asistanı ve toplantı özeti.",
   },
   heroScene: {
     id: "anasayfa-sahne",

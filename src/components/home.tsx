@@ -7,11 +7,10 @@ import { StudioDemo } from "@/components/demos";
 import { Icon } from "@/components/icons";
 import { LeadForm } from "@/components/lead-form";
 import { FaqList, SecHead, Steps, WhatsAppButton } from "@/components/ui";
-import { HOME_FAQS, HOME_GUIDES, HOME_SERVICE_GROUPS, HOME_PRIORITIES, HOME_PROCESS, PRINCIPLES } from "@/data/agency";
+import { HOME_FAQS, HOME_GUIDES, HOME_PRIORITIES, HOME_PROCESS, PRINCIPLES } from "@/data/agency";
 import { BLOG, coverSrc, type BlogPost } from "@/data/blog";
 import { CASES } from "@/data/cases";
 import { HOME_PRODUCTS, PRODUCTS, getProduct, type Product } from "@/data/products";
-import { getService } from "@/data/services";
 
 function Hero() {
   return (
@@ -38,57 +37,6 @@ function Hero() {
         <figure className="hero-photo">
           <PhotoImg photo={HOME_PHOTOS.hero} className="photo photo-hero" sizes="(min-width: 1024px) 600px, 100vw" priority />
         </figure>
-      </div>
-    </section>
-  );
-}
-
-function Services() {
-  const groups = HOME_SERVICE_GROUPS.map((g) => ({
-    ...g,
-    items: g.items.flatMap((it) => {
-      const d = it.kind === "urun" ? getProduct(it.slug) : getService(it.slug);
-      return d ? [{ name: it.label ?? d.name, icon: d.icon, href: `/${it.kind === "urun" ? "urunler" : "hizmetler"}/${d.slug}` }] : [];
-    }),
-  }));
-  const total = groups.reduce((n, g) => n + g.items.length, 0);
-  return (
-    <section className="sec sec-tint" aria-labelledby="hizmetler-h">
-      <div className="container-x">
-        <SecHead id="hizmetler-h" title="Hizmetlerimiz" sub={`Tek ekipten, birbiriyle uyumlu çalışan ${total} dijital çözüm. İhtiyacınız olanla başlayın, işletmeniz büyüdükçe ekleyin.`} />
-        <ol className="svc">
-          {groups.map((g, i) => (
-            <li key={g.title} className="svc-g">
-              <div className="svc-top">
-                <span className="svc-ic" aria-hidden="true">
-                  <Icon n={g.icon} size={20} sw={1.9} />
-                </span>
-                <span className="svc-no" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </div>
-              <h3>{g.title}</h3>
-              <p>{g.text}</p>
-              <ul>
-                {g.items.map((it) => (
-                  <li key={it.href}>
-                    <Link href={it.href}>
-                      <Icon n={it.icon} size={16} sw={1.9} />
-                      <span>{it.name}</span>
-                      <Icon n="arrow" size={14} sw={2} />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-        <div className="more-row">
-          <p>Listede olmayan bir ihtiyacınız mı var? İş akışınıza özel yazılımı birlikte planlayalım.</p>
-          <Link className="btn btn-primary" href="/isletmeye-ozel">
-            İşletmeye Özel Yazılım
-          </Link>
-        </div>
       </div>
     </section>
   );
@@ -415,7 +363,6 @@ export function Home() {
   return (
     <main id="main" className="home">
       <Hero />
-      <Services />
       <Priorities />
       <Products />
       <Compare />

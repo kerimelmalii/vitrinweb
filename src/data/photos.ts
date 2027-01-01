@@ -152,4 +152,9 @@ export function photoSrc(id: string, w: 720 | 1248 = 1248) {
 }
 
 /** Ürün Görsel Stüdyosu kaydırıcısı: aynı ürün, aynı kadraj; orijinal ve üç işlenmiş sahne (public/gorseller/studyo-*). */
-export const STUDIO_PHOTOS: Record<"orijinal" | "beyaz" | "studyo" | "sahne", Photo> | null = null;
+export const STUDIO_PHOTOS: Record<"orijinal" | "beyaz" | "studyo" | "sahne", Photo> | null = {
+  orijinal: { id: "studyo-orijinal", alt: "Mutfak tezgâhında flaşla çekilmiş amber cam serum şişesi." },
+  beyaz: { id: "studyo-beyaz", alt: "Aynı serum şişesinin beyaz arka planlı, yumuşak gölgeli ürün görseli." },
+  studyo: { id: "studyo-studyo", alt: "Aynı serum şişesinin taş kaide, okaliptüs dalı ve sıcak ışıkla hazırlanmış stüdyo görseli." },
+  sahne: { id: "studyo-sahne", alt: "Aynı serum şişesinin meşe banyo rafında, yeşil fayans önünde kullanım sahnesi görseli." },
+};
